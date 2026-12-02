@@ -1,0 +1,14 @@
+=== PENGUJIAN SEMBILAN KOMBINASI ALGORITMA (compareAllStrategies) ===
+Timestamp: 2026-12-02T17:28:29.328Z
+
+1. Model Dasar (Tanpa Quantum) | Worst-Fit | H1=10000 | H2=5000 | Total=15000 | Tunggakan=4000 (Wilayah 4: 4.000) | SisaH1=2.000 L (A: 2.000) | SisaH2=2.000 L (A: 1.000, B: 1.000)
+2. Model Dasar (Tanpa Quantum) | First-Fit | H1=10000 | H2=5000 | Total=15000 | Tunggakan=4000 (Wilayah 4: 4.000) | SisaH1=2.000 L (A: 1.000, C: 1.000) | SisaH2=2.000 L (B: 1.000, C: 1.000)
+3. Model Dasar (Tanpa Quantum) | Best-Fit | H1=10000 | H2=5000 | Total=15000 | Tunggakan=4000 (Wilayah 4: 4.000) | SisaH1=2.000 L (A: 1.000, C: 1.000) | SisaH2=2.000 L (A: 1.000, B: 1.000)
+4. Quantum 2.000 L | Worst-Fit | H1=12000 | H2=5000 | Total=17000 | Tunggakan=2000 (Wilayah 2: 1.000, Wilayah 4: 1.000) | SisaH1=0 L | SisaH2=0 L
+5. Quantum 2.000 L | First-Fit | H1=12000 | H2=5000 | Total=17000 | Tunggakan=2000 (Wilayah 2: 1.000, Wilayah 4: 1.000) | SisaH1=0 L | SisaH2=0 L
+6. Quantum 2.000 L | Best-Fit | H1=12000 | H2=5000 | Total=17000 | Tunggakan=2000 (Wilayah 3: 2.000) | SisaH1=0 L | SisaH2=0 L
+7. Quantum 2.000 L + Rotasi | Worst-Fit | H1=12000 | H2=5000 | Total=17000 | Tunggakan=2000 (Wilayah 1: 1.000, Wilayah 2: 1.000) | SisaH1=0 L | SisaH2=0 L
+8. Quantum 2.000 L + Rotasi | First-Fit | H1=12000 | H2=5000 | Total=17000 | Tunggakan=2000 (Wilayah 1: 1.000, Wilayah 2: 1.000) | SisaH1=0 L | SisaH2=0 L
+9. Quantum 2.000 L + Rotasi | Best-Fit | H1=12000 | H2=5000 | Total=17000 | Tunggakan=2000 (Wilayah 1: 1.000, Wilayah 2: 1.000) | SisaH1=0 L | SisaH2=0 L
+
+STATUS: PASS (9/9 kombinasi cocok 100% dengan Tabel 11 dan Gambar 11.)

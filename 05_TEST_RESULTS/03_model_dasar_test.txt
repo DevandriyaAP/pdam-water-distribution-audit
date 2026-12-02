@@ -1,0 +1,22 @@
+=== PENGUJIAN MODEL DASAR (ROUND ROBIN + WORST-FIT, TANPA QUANTUM) ===
+Timestamp: 2026-12-02T17:28:29.319Z
+Module tested: C:\Users\depan\.gemini\antigravity\scratch\pdam-simulator\src\algorithms\simulation.ts
+
+--- HARI 1 ---
+Total Kebutuhan: 13000 L | Tersalurkan: 10000 L | Tunggakan: 3000 L
+  - Wilayah 1: need=1000 -> block=c, distributed=1000, backlog=0
+  - Wilayah 2: need=5000 -> block=c, distributed=5000, backlog=0
+  - Wilayah 3: need=4000 -> block=b, distributed=4000, backlog=0
+  - Wilayah 4: need=3000 -> block=NONE, distributed=0, backlog=3000
+Sisa Blok Akhir Hari 1: Blok A=2000, Blok B=0, Blok C=0
+
+--- HARI 2 (Pasokan Tambahan +5.000 L) ---
+Stok Setelah Pengisian Awal Hari 2: Blok A=3000, Blok B=4000, Blok C=0
+Total Kebutuhan: 9000 L | Tersalurkan: 5000 L | Tunggakan Akhir: 4000 L
+  - Wilayah 1: need=1000 -> block=b, distributed=1000, backlog=0
+  - Wilayah 2: need=2000 -> block=a, distributed=2000, backlog=0
+  - Wilayah 3: need=2000 -> block=b, distributed=2000, backlog=0
+  - Wilayah 4: need=4000 -> block=NONE, distributed=0, backlog=4000
+Sisa Blok Akhir Hari 2: Blok A=1000, Blok B=1000, Blok C=0
+
+STATUS: PASS (Semua nilai cocok 100% dengan Tabel 3 dan Tabel 6 pada paper.)

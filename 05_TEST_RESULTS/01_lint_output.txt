@@ -1,0 +1,151 @@
+﻿
+> pdam-simulator@0.0.0 lint
+> oxlint
+
+
+  ! eslint(no-unused-vars): Identifier 'worstFitSelect' is imported but never used.
+   ,-[test-algo.mjs:2:10]
+ 1 | // Algorithm validation test (run with: node test-algo.mjs)
+ 2 | import { worstFitSelect, distributeSupply, simulateDay } from './src/algorithms/simulation.ts';
+   :          ^^^^^^^|^^^^^^
+   :                 `-- 'worstFitSelect' is imported here
+ 3 | 
+   `----
+  help: Consider removing this import.
+
+  ! eslint(no-unused-vars): Identifier 'distributeSupply' is imported but never used.
+   ,-[test-algo.mjs:2:26]
+ 1 | // Algorithm validation test (run with: node test-algo.mjs)
+ 2 | import { worstFitSelect, distributeSupply, simulateDay } from './src/algorithms/simulation.ts';
+   :                          ^^^^^^^^|^^^^^^^
+   :                                  `-- 'distributeSupply' is imported here
+ 3 | 
+   `----
+  help: Consider removing this import.
+
+  ! eslint(no-unused-vars): Identifier 'simulateDay' is imported but never used.
+   ,-[test-algo.mjs:2:44]
+ 1 | // Algorithm validation test (run with: node test-algo.mjs)
+ 2 | import { worstFitSelect, distributeSupply, simulateDay } from './src/algorithms/simulation.ts';
+   :                                            ^^^^^|^^^^^
+   :                                                 `-- 'simulateDay' is imported here
+ 3 | 
+   `----
+  help: Consider removing this import.
+
+  ! eslint(no-unused-vars): Variable 'totalBacklog' is declared but never used. Unused variables should start with a '_'.
+    ,-[src/components/Header.tsx:22:9]
+ 21 |   const title = PAGE_TITLES[activeMenu] ?? activeMenu;
+ 22 |   const totalBacklog = history.reduce((s, h) => {
+    :         ^^^^^^|^^^^^
+    :               `-- 'totalBacklog' is declared here
+ 23 |     // Only count the last result's backlog
+    `----
+  help: Consider removing this declaration.
+
+  ! eslint(no-unused-vars): Parameter 'h' is declared but never used. Unused parameters should start with a '_'.
+    ,-[src/components/Header.tsx:22:43]
+ 21 |   const title = PAGE_TITLES[activeMenu] ?? activeMenu;
+ 22 |   const totalBacklog = history.reduce((s, h) => {
+    :                                           |
+    :                                           `-- 'h' is declared here
+ 23 |     // Only count the last result's backlog
+    `----
+  help: Consider removing this parameter.
+
+  ! eslint(no-unused-vars): Variable 'cls' is declared but never used. Unused variables should start with a '_'.
+     ,-[scripts/capture-screenshots.mjs:130:13]
+ 129 |     if (svg) {
+ 130 |       const cls = await btn.evaluate(el => el.className || '');
+     :             ^|^
+     :              `-- 'cls' is declared here
+ 131 |       const inner = await btn.evaluate(el => el.innerHTML);
+     `----
+  help: Consider removing this declaration.
+
+  ! eslint(no-unused-vars): Variable 'fillColor' is assigned a value but never used. Unused variables should start with a '_'.
+    ,-[src/components/WaterTank.tsx:17:7]
+ 16 | 
+ 17 |   let fillColor = '#06b6d4'; // cyan
+    :       ^^^^|^^^^
+    :           `-- 'fillColor' is declared here
+ 18 |   let fillClass = 'from-cyan-400 to-cyan-600';
+ 19 |   let statusText = 'Aman';
+ 20 |   let statusCls = 'text-cyan-600 bg-cyan-50';
+ 21 | 
+ 22 |   if (clampedPct < 33) {
+ 23 |     fillColor = '#ef4444';
+ 24 |     fillClass = 'from-red-400 to-red-600';
+ 25 |     statusText = 'Kritis';
+ 26 |     statusCls = 'text-red-600 bg-red-50';
+ 27 |   } else if (clampedPct < 66) {
+ 28 |     fillColor = '#f59e0b';
+    :     ^^^^|^^^^
+    :         `-- it was last assigned here
+ 29 |     fillClass = 'from-amber-400 to-amber-600';
+    `----
+  help: Did you mean to use this variable?
+
+  ! eslint(no-unused-vars): Identifier 'AlertCircle' is imported but never used.
+   ,-[src/pages/BlokPage.tsx:2:26]
+ 1 | import React, { useState } from 'react';
+ 2 | import { Edit2, Save, X, AlertCircle, Info } from 'lucide-react';
+   :                          ^^^^^|^^^^^
+   :                               `-- 'AlertCircle' is imported here
+ 3 | import WaterTank from '../components/WaterTank';
+   `----
+  help: Consider removing this import.
+
+  ! eslint(no-unused-vars): Identifier 'AlertCircle' is imported but never used.
+   ,-[src/pages/RiwayatPage.tsx:2:42]
+ 1 | import React, { useState } from 'react';
+ 2 | import { Trash2, ChevronDown, ChevronUp, AlertCircle, Calendar, RefreshCw } from 'lucide-react';
+   :                                          ^^^^^|^^^^^
+   :                                               `-- 'AlertCircle' is imported here
+ 3 | import { useSimStore } from '../store/simStore';
+   `----
+  help: Consider removing this import.
+
+  ! eslint(no-unused-vars): Identifier 'RefreshCw' is imported but never used.
+   ,-[src/pages/RiwayatPage.tsx:2:65]
+ 1 | import React, { useState } from 'react';
+ 2 | import { Trash2, ChevronDown, ChevronUp, AlertCircle, Calendar, RefreshCw } from 'lucide-react';
+   :                                                                 ^^^^|^^^^
+   :                                                                     `-- 'RefreshCw' is imported here
+ 3 | import { useSimStore } from '../store/simStore';
+   `----
+  help: Consider removing this import.
+
+  ! eslint(no-unused-vars): Identifier 'CheckCircle' is imported but never used.
+   ,-[src/pages/WilayahPage.tsx:2:61]
+ 1 | import React, { useState } from 'react';
+ 2 | import { Plus, Edit2, Trash2, Search, AlertCircle, X, Save, CheckCircle } from 'lucide-react';
+   :                                                             ^^^^^|^^^^^
+   :                                                                  `-- 'CheckCircle' is imported here
+ 3 | import { useSimStore } from '../store/simStore';
+   `----
+  help: Consider removing this import.
+
+  ! eslint(no-unused-vars): Variable 'label' is declared but never used. Unused variables should start with a '_'.
+     ,-[src/pages/WilayahPage.tsx:119:29]
+ 118 |                   .map((r) => {
+ 119 |                     const { label, cls } = getStatusBadge(r.backlog > 0 ? 'tidak_terpenuhi' : 'berhasil');
+     :                             ^^|^^
+     :                               `-- 'label' is declared here
+ 120 |                     return (
+     `----
+  help: Consider removing this declaration.
+
+  ! eslint(no-unused-vars): Identifier 'fmtNumber' is imported but never used.
+    ,-[src/pages/DashboardPage.tsx:17:20]
+ 16 | import { useSimStore } from '../store/simStore';
+ 17 | import { fmtLiter, fmtNumber } from '../utils/helpers';
+    :                    ^^^^|^^^^
+    :                        `-- 'fmtNumber' is imported here
+ 18 | 
+    `----
+  help: Consider removing this import.
+
+Found 13 warnings and 0 errors.
+Finished in 76ms on 25 files with 116 rules using 12 threads.
+

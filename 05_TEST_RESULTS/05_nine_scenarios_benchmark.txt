@@ -1,6 +1,5 @@
-=== PENGUJIAN SEMBILAN KOMBINASI ALGORITMA (compareAllStrategies) ===
-Timestamp: 2026-12-02T17:28:29.328Z
-
+=== PENGUJIAN 9 KOMBINASI + AUDIT SKENARIO 6 + KONSERVASI (SSOT) ===
+Timestamp: 2026-12-02T18:51:47.457Z
 1. Model Dasar (Tanpa Quantum) | Worst-Fit | H1=10000 | H2=5000 | Total=15000 | Tunggakan=4000 (Wilayah 4: 4.000) | SisaH1=2.000 L (A: 2.000) | SisaH2=2.000 L (A: 1.000, B: 1.000)
 2. Model Dasar (Tanpa Quantum) | First-Fit | H1=10000 | H2=5000 | Total=15000 | Tunggakan=4000 (Wilayah 4: 4.000) | SisaH1=2.000 L (A: 1.000, C: 1.000) | SisaH2=2.000 L (B: 1.000, C: 1.000)
 3. Model Dasar (Tanpa Quantum) | Best-Fit | H1=10000 | H2=5000 | Total=15000 | Tunggakan=4000 (Wilayah 4: 4.000) | SisaH1=2.000 L (A: 1.000, C: 1.000) | SisaH2=2.000 L (A: 1.000, B: 1.000)
@@ -11,4 +10,13 @@ Timestamp: 2026-12-02T17:28:29.328Z
 8. Quantum 2.000 L + Rotasi | First-Fit | H1=12000 | H2=5000 | Total=17000 | Tunggakan=2000 (Wilayah 1: 1.000, Wilayah 2: 1.000) | SisaH1=0 L | SisaH2=0 L
 9. Quantum 2.000 L + Rotasi | Best-Fit | H1=12000 | H2=5000 | Total=17000 | Tunggakan=2000 (Wilayah 1: 1.000, Wilayah 2: 1.000) | SisaH1=0 L | SisaH2=0 L
 
-STATUS: PASS (9/9 kombinasi cocok 100% dengan Tabel 11 dan Gambar 11.)
+Audit Khusus Skenario 6 (Quantum 2.000 L + Best-Fit, tanpa rotasi) Hari 2:
+  P1 Wilayah 1 -> block=b, dist=1000, remAfter=0
+  P1 Wilayah 2 -> block=a, dist=2000, remAfter=1000
+  P1 Wilayah 3 -> block=NONE, dist=0, remAfter=2000
+  P1 Wilayah 4 -> block=a, dist=1000, remAfter=0
+  P2 Wilayah 2 -> block=b, dist=1000, remAfter=0
+  P2 Wilayah 3 -> block=NONE, dist=0, remAfter=2000
+Konfirmasi: Ketika W3 gagal pada Putaran 1 karena stok terpecah A=1.000 L & B=1.000 L, loop TIDAK berhenti prematur (tidak break sebelum seluruh antrean gagal), melainkan tetap memproses W4 (1.000 L dari A) dan W2 Putaran 2 (1.000 L dari B).
+Konfirmasi Keunggulan Algoritma: Worst-Fit dan First-Fit menghasilkan total distribusi identik (15.000 L pada model dasar; 17.000 L pada mode quantum).
+STATUS: PASS

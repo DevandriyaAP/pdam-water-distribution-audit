@@ -1,14 +1,16 @@
-=== PENGUJIAN LIVE UI E2E (http://localhost:5173/) ===
-Timestamp: 2026-12-02T17:28:43.240Z
-HTTP Status: 200
-Console Errors: 0
-Page Errors: 0
-
-- Data Wilayah .bg-primary-600 computed background: rgb(37, 99, 235)
-- Blok Persediaan initial state: 12.000 L / 13.000 L verified
-- Simulasi Model Dasar 2 hari live DOM: 9.000 L / 5.000 L / 4.000 L verified
-- Riwayat Simulasi card "Tunggakan Akhir": 4.000 L verified
-- Simulasi Quantum 2.000 L + Rotasi Hari 2 live DOM: 7.000 L / 5.000 L / 2.000 L verified
-- Analisis #komparasi-algoritma table rows rendered: 9
-
+=== PENGUJIAN LIVE UI E2E DARI SSOT (http://localhost:5173/) ===
+Timestamp: 2026-12-02T18:52:18.073Z
+HTTP Status: 200 | Console Errors: 0 | Page Errors: 0
+- Saved 02_data_wilayah.png (initial 13.000 L demand, 0 L backlog)
+- Saved 03_blok_persediaan.png (Blok A 2.000/3.000 L, B 4.000/4.000 L, C 6.000/6.000 L)
+- Saved 04_simulasi_awal.png
+- Saved 05_simulasi_hari1_hasil.png
+- Saved 06_simulasi_hari2_hasil.png
+- Saved 01_dashboard.png (verified Kebutuhan Periode = 9.000 L, Air Tersalurkan = 5.000 L, Tunggakan = 4.000 L)
+- Saved 07_riwayat_simulasi.png (verified Pemenuhan Beban Bruto 68,18% & Tunggakan Akhir 4.000 L)
+- Saved 08_analisis.png (verified 78,95% kebutuhan baru 15.000 L / 19.000 L)
+- Saved 09_pengaturan.png
+- Saved 11_simulasi_quantum.png
+- Verified Analisis Quantum: 89,47% kebutuhan baru (17.000 L / 19.000 L)
+- Saved 12_komparasi_algoritma.png (9 rows complete)
 STATUS: PASS

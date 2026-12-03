@@ -44,7 +44,13 @@ export default function AnalisisPage() {
   const totalDist = history.reduce((s, h) => s + h.totalDistributed, 0);
   const finalBacklogTotal = history[history.length - 1]?.totalBacklog ?? 0;
   const cumulativeDemand = totalDist + finalBacklogTotal;
-  const overallPct = cumulativeDemand > 0 ? Math.round((totalDist / cumulativeDemand) * 100) : 0;
+  const overallPctExact =
+    cumulativeDemand > 0
+      ? ((totalDist / cumulativeDemand) * 100).toLocaleString('id-ID', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        })
+      : '0,00';
 
   // --- Region analysis ---
   const regionAnalysis = regions.map((r) => {
@@ -109,7 +115,7 @@ export default function AnalisisPage() {
               {
                 label: 'Total Tersalurkan',
                 value: fmtLiter(totalDist),
-                sub: `${overallPct}% terpenuhi (${fmtLiter(totalDist)} / ${fmtLiter(cumulativeDemand)})`,
+                sub: `${overallPctExact}% kebutuhan baru (${fmtLiter(totalDist)} / ${fmtLiter(cumulativeDemand)})`,
                 color: 'text-cyan-600',
               },
               {

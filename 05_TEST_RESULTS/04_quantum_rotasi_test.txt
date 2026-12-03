@@ -1,26 +1,6 @@
-=== PENGUJIAN MODEL REVISI (QUANTUM 2.000 L + ROTASI ANTREAN + WORST-FIT) ===
-Timestamp: 2026-12-02T17:28:29.322Z
-
---- HARI 1 ---
-Urutan Antrean: w1 -> w2 -> w3 -> w4 | Turns: 8
-Total Kebutuhan: 13000 L | Tersalurkan: 12000 L | Tunggakan: 1000 L
-  - P1 Wilayah 1: portion=1000, block=c, dist=1000, rem=0
-  - P1 Wilayah 2: portion=2000, block=c, dist=2000, rem=3000
-  - P1 Wilayah 3: portion=2000, block=b, dist=2000, rem=2000
-  - P1 Wilayah 4: portion=2000, block=c, dist=2000, rem=1000
-  - P2 Wilayah 2: portion=2000, block=a, dist=2000, rem=1000
-  - P2 Wilayah 3: portion=2000, block=b, dist=2000, rem=0
-  - P2 Wilayah 4: portion=1000, block=c, dist=1000, rem=0
-  - P3 Wilayah 2: portion=1000, block=NONE, dist=0, rem=1000
-
---- HARI 2 (Rotasi Mulai Wilayah 2, Pasokan +5.000 L) ---
-Urutan Antrean: w2 -> w3 -> w4 -> w1 | Turns: 5
-Total Kebutuhan: 7000 L | Tersalurkan: 5000 L | Tunggakan Akhir: 2000 L
-  - P1 Wilayah 2: portion=2000, block=a, dist=2000, rem=1000
-  - P1 Wilayah 3: portion=2000, block=b, dist=2000, rem=0
-  - P1 Wilayah 4: portion=1000, block=a, dist=1000, rem=0
-  - P1 Wilayah 1: portion=1000, block=NONE, dist=0, rem=1000
-  - P2 Wilayah 2: portion=1000, block=NONE, dist=0, rem=1000
-
-Kumulatif 2 Hari: Tersalurkan = 17000 L | Tunggakan Akhir = 2000 L | Sisa Stok = 0 L
-STATUS: PASS (Semua nilai cocok 100% dengan Tabel 7, Tabel 8, Tabel 9, dan Tabel 10.)
+=== PENGUJIAN MODEL REVISI QUANTUM 2.000 L + ROTASI (SSOT) ===
+Timestamp: 2026-12-02T18:51:47.450Z
+Hari 1 (8 turns): Dist=12000 L | Backlog=1000 L (W2) | Stok=0/0/0 L
+Hari 2 (5 turns, queue=w2->w3->w4->w1): Need=7000 L | Dist=5000 L | Backlog=2000 L | Stok=0/0/0 L
+Kumulatif: Dist=17000 L | Backlog=2000 L | Rasio Kebutuhan Baru=89.47%
+STATUS: PASS

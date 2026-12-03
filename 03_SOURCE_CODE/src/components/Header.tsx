@@ -19,10 +19,6 @@ interface HeaderProps {
 export default function Header({ onMenuClick }: HeaderProps) {
   const { activeMenu, currentDay, isRunning, history } = useSimStore();
   const title = PAGE_TITLES[activeMenu] ?? activeMenu;
-  const totalBacklog = history.reduce((s, h) => {
-    // Only count the last result's backlog
-    return s;
-  }, 0);
   const lastResult = history[history.length - 1];
 
   return (

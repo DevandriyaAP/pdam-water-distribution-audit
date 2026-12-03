@@ -1,4 +1,7 @@
-﻿
+$ npm run lint
+exit_code=0
+
+
 > pdam-simulator@0.0.0 lint
 > oxlint
 
@@ -32,36 +35,6 @@
  3 | 
    `----
   help: Consider removing this import.
-
-  ! eslint(no-unused-vars): Variable 'totalBacklog' is declared but never used. Unused variables should start with a '_'.
-    ,-[src/components/Header.tsx:22:9]
- 21 |   const title = PAGE_TITLES[activeMenu] ?? activeMenu;
- 22 |   const totalBacklog = history.reduce((s, h) => {
-    :         ^^^^^^|^^^^^
-    :               `-- 'totalBacklog' is declared here
- 23 |     // Only count the last result's backlog
-    `----
-  help: Consider removing this declaration.
-
-  ! eslint(no-unused-vars): Parameter 'h' is declared but never used. Unused parameters should start with a '_'.
-    ,-[src/components/Header.tsx:22:43]
- 21 |   const title = PAGE_TITLES[activeMenu] ?? activeMenu;
- 22 |   const totalBacklog = history.reduce((s, h) => {
-    :                                           |
-    :                                           `-- 'h' is declared here
- 23 |     // Only count the last result's backlog
-    `----
-  help: Consider removing this parameter.
-
-  ! eslint(no-unused-vars): Variable 'cls' is declared but never used. Unused variables should start with a '_'.
-     ,-[scripts/capture-screenshots.mjs:130:13]
- 129 |     if (svg) {
- 130 |       const cls = await btn.evaluate(el => el.className || '');
-     :             ^|^
-     :              `-- 'cls' is declared here
- 131 |       const inner = await btn.evaluate(el => el.innerHTML);
-     `----
-  help: Consider removing this declaration.
 
   ! eslint(no-unused-vars): Variable 'fillColor' is assigned a value but never used. Unused variables should start with a '_'.
     ,-[src/components/WaterTank.tsx:17:7]
@@ -116,6 +89,16 @@
    `----
   help: Consider removing this import.
 
+  ! eslint(no-unused-vars): Identifier 'fmtNumber' is imported but never used.
+    ,-[src/pages/DashboardPage.tsx:17:20]
+ 16 | import { useSimStore } from '../store/simStore';
+ 17 | import { fmtLiter, fmtNumber } from '../utils/helpers';
+    :                    ^^^^|^^^^
+    :                        `-- 'fmtNumber' is imported here
+ 18 | 
+    `----
+  help: Consider removing this import.
+
   ! eslint(no-unused-vars): Identifier 'CheckCircle' is imported but never used.
    ,-[src/pages/WilayahPage.tsx:2:61]
  1 | import React, { useState } from 'react';
@@ -136,16 +119,5 @@
      `----
   help: Consider removing this declaration.
 
-  ! eslint(no-unused-vars): Identifier 'fmtNumber' is imported but never used.
-    ,-[src/pages/DashboardPage.tsx:17:20]
- 16 | import { useSimStore } from '../store/simStore';
- 17 | import { fmtLiter, fmtNumber } from '../utils/helpers';
-    :                    ^^^^|^^^^
-    :                        `-- 'fmtNumber' is imported here
- 18 | 
-    `----
-  help: Consider removing this import.
-
-Found 13 warnings and 0 errors.
-Finished in 76ms on 25 files with 116 rules using 12 threads.
-
+Found 10 warnings and 0 errors.
+Finished in 57ms on 21 files with 116 rules using 12 threads.

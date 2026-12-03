@@ -73,8 +73,10 @@ export function distributeSupply(
   blocks: WaterBlock[],
   totalSupply: number
 ): { updatedBlocks: WaterBlock[]; distribution: { blockId: string; amount: number }[] } {
-  let remaining = totalSupply;
-  const updatedBlocks = blocks.map((b) => ({ ...b }));
+  let remaining = Math.max(0, totalSupply);
+  const updatedBlocks = [...blocks]
+    .sort((a, b) => a.name.localeCompare(b.name))
+    .map((b) => ({ ...b }));
   const distribution: { blockId: string; amount: number }[] = [];
 
   for (const block of updatedBlocks) {

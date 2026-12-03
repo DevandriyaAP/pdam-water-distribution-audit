@@ -1,0 +1,8 @@
+$ npm run test:audit
+exit_code=0
+
+
+> pdam-simulator@0.0.0 test:audit
+> node scripts/verify_audit.mjs
+
+AUDIT PASS: Tabel 3-11 match, conservation valid, 0 log unit duplicates, currentDay advances to 3 after Day 2.

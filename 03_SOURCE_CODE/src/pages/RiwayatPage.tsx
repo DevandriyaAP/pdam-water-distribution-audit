@@ -54,21 +54,33 @@ export default function RiwayatPage() {
       {/* Summary grid */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         {[
-          { label: 'Total Periode', value: String(sorted.length) },
-          { label: 'Total Tersalurkan', value: fmtLiter(sorted.reduce((s, h) => s + h.totalDistributed, 0)) },
-          { label: 'Tunggakan Akhir', value: fmtLiter(sorted[0]?.totalBacklog ?? 0) },
+          { label: 'Total Periode', value: String(sorted.length), sub: 'siklus tersimpan' },
           {
-            label: 'Rata-rata Pemenuhan',
+            label: 'Total Tersalurkan',
+            value: fmtLiter(sorted.reduce((s, h) => s + h.totalDistributed, 0)),
+            sub: 'kumulatif seluruh periode',
+          },
+          { label: 'Tunggakan Akhir', value: fmtLiter(sorted[0]?.totalBacklog ?? 0), sub: `akhir Hari ${sorted[0]?.day ?? '-'}` },
+          {
+            label: 'Pemenuhan Beban Bruto',
             value: (() => {
               const totalNeed = sorted.reduce((s, h) => s + h.totalNeed, 0);
               const totalDist = sorted.reduce((s, h) => s + h.totalDistributed, 0);
-              return totalNeed > 0 ? `${Math.round((totalDist / totalNeed) * 100)}%` : '–';
+              return totalNeed > 0
+                ? `${((totalDist / totalNeed) * 100).toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`
+                : '–';
+            })(),
+            sub: (() => {
+              const totalNeed = sorted.reduce((s, h) => s + h.totalNeed, 0);
+              const totalDist = sorted.reduce((s, h) => s + h.totalDistributed, 0);
+              return `${fmtLiter(totalDist)} / ${fmtLiter(totalNeed)} (+tunggakan bawaan)`;
             })(),
           },
         ].map((item) => (
           <div key={item.label} className="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
             <p className="text-xs text-slate-500 mb-1">{item.label}</p>
             <p className="text-xl font-bold text-slate-800">{item.value}</p>
+            <p className="text-[11px] text-slate-400 mt-0.5">{item.sub}</p>
           </div>
         ))}
       </div>

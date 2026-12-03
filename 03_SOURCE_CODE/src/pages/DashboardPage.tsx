@@ -27,6 +27,10 @@ export default function DashboardPage() {
   const totalBacklog = regions.reduce((s, r) => s + r.backlog, 0);
 
   const lastResult = history[history.length - 1];
+  const periodNeed = lastResult ? lastResult.totalNeed : totalNeed;
+  const periodBacklogBefore = lastResult
+    ? lastResult.regionResults.reduce((s, r) => s + r.backlogBefore, 0)
+    : totalBacklog;
   const totalDistributed = lastResult?.totalDistributed ?? 0;
   const servedCount = lastResult
     ? lastResult.regionResults.filter((r) => r.distributed > 0).length
@@ -93,9 +97,13 @@ export default function DashboardPage() {
           bgClass="bg-primary-50"
         />
         <StatCard
-          title="Total Kebutuhan"
-          value={fmtLiter(totalNeed + totalBacklog)}
-          subtitle={`+${fmtLiter(totalBacklog)} tunggakan`}
+          title={lastResult ? 'Kebutuhan Periode' : 'Total Kebutuhan'}
+          value={fmtLiter(periodNeed)}
+          subtitle={
+            lastResult
+              ? `Hari ${lastResult.day} (${fmtLiter(periodBacklogBefore)} tunggakan)`
+              : 'kondisi awal'
+          }
           icon={Activity}
           colorClass="text-violet-600"
           bgClass="bg-violet-50"
